@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NusviStore | Tu Tienda K-Pop de Confianza</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --pink: #FF6FAE;
+            --purple: #C7A3FF;
+            --blue: #4CC9F0;
+            --white: #FFFFFF;
+            --dark: #111111;
+            --gray-light: #F4F4F4;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Search --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--pink);
+            cursor: pointer;
+        }
+
+        .search-container {
+            position: relative;
+            width: 40%;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            border: 2px solid var(--gray-light);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-bar:focus {
+            border-color: var(--purple);
+        }
+
+        #search-results {
+            position: absolute;
+            top: 110%;
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .search-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .search-item:hover {
+            background: var(--gray-light);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            right: -10px;
+            background: var(--blue);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 80px 5%;
+            display: none;
+            min-height: 100vh;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        /* --- Hero --- */
+        #home {
+            background: linear-gradient(135deg, #fff 0%, #f9f0ff 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 111, 174, 0.4);
+        }
+
+        /* --- Shop Grid --- */
+        .shop-controls {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--purple);
+            padding: 5px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .filter-btn.active {
+            background: var(--purple);
+            color: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1rem;
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            color: var(--blue);
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* --- Admin Panel --- */
+        .admin-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .admin-form input,
+        .admin-form textarea {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .admin-list {
+            margin-top: 2rem;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-list th,
+        .admin-list td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* --- Cart & Login --- */
+        .cart-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .login-card {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            .search-container {
+                display: none;
+            }
+
+            /* En móvil se activaría con un icono */
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* --- Banner Carousel --- */
+        .carousel-container {
+            width: 100%;
+            margin-top: 3rem;
+            padding-bottom: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 10px 0;
+            scrollbar-width: none;
+            /* Ocultar scroll en Firefox */
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+            /* Ocultar scroll en Chrome/Safari */
+        }
+
+        .banner-card {
+            min-width: 45%;
+            /* Dos tarjetas visibles en desktop */
+            height: 320px;
+            flex-shrink: 0;
+            border-radius: 25px;
+            scroll-snap-align: center;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 2.5rem;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .banner-card:hover {
+            transform: scale(0.98);
+        }
+
+        /* Estilo específico para TXT (Oscuro/Imagen) */
+        .banner-txt {
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.8), transparent),
+                url('https://images.unsplash.com/photo-1619983081563-430f63602796?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Estilo específico para Seventeen (Gradiente/Mascota) */
+        .banner-svt {
+            background: linear-gradient(135deg, #A8D8EA 0%, #F6C1C1 100%);
+        }
+
+        .banner-content {
+            z-index: 2;
+        }
+
+        .banner-content span {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .banner-content h2 {
+            font-size: 1.8rem;
+            line-height: 1.2;
+            margin: 10px 0;
+            font-weight: 700;
+        }
+
+        .banner-content p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Indicadores de carrusel (Puntitos) */
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #ddd;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 25px;
+            background: var(--dark);
+            border-radius: 10px;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .banner-card {
+                min-width: 85%;
+                /* Una tarjeta casi completa en móvil */
+                height: 280px;
+            }
+
+            .banner-content h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* --- Footer Styles --- */
+        .main-footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 4rem 5% 1rem 5%;
+            margin-top: 5rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            color: var(--purple);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            opacity: 1;
+            color: var(--pink);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.1);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--pink);
+            transform: translateY(-3px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 5px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background: var(--pink);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bottom-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        /* Responsivo para el footer */
+        @media (max-width: 992px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .bottom-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-links a {
+            color: var(--white);
+            /* Color inicial blanco */
+            background: rgba(255, 255, 255, 0.1);
+            width: 42px;
+            /* Un poco más grandes para mejor clickabilidad */
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .social-links a:hover {
+            background: var(--pink);
+            /* Cambia al rosa K-Pop al pasar el mouse */
+            color: var(--white);
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(255, 111, 174, 0.3);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 5px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 10px 15px;
+            color: white;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .newsletter-btn {
+            background: var(--pink);
+            /* Color rosa característico de NusviStore */
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .newsletter-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .newsletter-btn:hover {
+            background: var(--purple);
+            transform: scale(1.05) rotate(-5deg);
+            /* Efecto dinámico juvenil */
+            box-shadow: 0 0 15px rgba(255, 111, 174, 0.4);
+        }
+
+        .newsletter-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo" onclick="showSection('home')">NusviStore
+        </div>
+        <div class="search-container">
+            <input type="text" class="search-bar" id="search-input" placeholder="Busca álbumes, lightsticks, bandas...">
+            <div id="search-results"></div>
+        </div>
+        <div class="nav-actions">
+            <span id="admin-link" style="display:none; color: var(--blue); cursor:pointer;"
+                onclick="showSection('admin')">Panel Admin</span>
+            <div class="cart-icon" onclick="showSection('cart')">
+                <i data-lucide="shopping-bag"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+            <button class="btn-primary" id="login-btn" onclick="showSection('login')">Entrar</button>
+        </div>
+    </header>
+
+    <section id="home" class="active">
+        <h1 class="hero-title">Tu tienda K-Pop de confianza</h1>
+        <p style="margin-bottom: 2rem;">Los últimos lanzamientos de tus idols favoritos, directo a tu casa.</p>
+        <button class="btn-primary" onclick="showSection('shop')">Explorar productos</button>
+    </section>
+
+    <div class="carousel-container" id="carousel-main">
+        <div class="carousel-track" id="banner-track">
+            <div class="banner-card banner-txt">
+                <div class="banner-content">
+                    <span>Tomorrow X Together</span>
+                    <h2>2026 TXT MOA CON<br>Official Merch</h2>
+                    <p>¡Disponible ahora!</p>
+                </div>
+            </div>
+
+            <div class="banner-card banner-svt">
+                <div class="banner-content">
+                    <span style="color: #444;">Seventeen</span>
+                    <h2 style="color: #111;">JAPAN OFFICIAL<br>FANCLUB</h2>
+                    <p style="color: #444;">Inscripciones abiertas.</p>
+                </div>
+            </div>
+
+            <div class="banner-card" style="background: #E0F2F1;">
+                <div class="banner-content">
+                    <span style="color: #00796B;">NewJeans</span>
+                    <h2 style="color: #004D40;">How Sweet<br>Special Edition</h2>
+                    <p style="color: #00796B;">Pre-venta exclusiva.</p>
+                </div>
+            </div>
+
+            <div class="banner-card" style="background: #1a1a1a;">
+                <div class="banner-content">
+                    <span style="color: #e91e63;">Stray Kids</span>
+                    <h2>SKZ-REPLAY<br>Vinyl Version</h2>
+                    <p>Edición de colección.</p>
+                </div>
+            </div>
+
+            <div class="banner-card" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                <div class="banner-content">
+                    <span style="color: #fff;">Twice</span>
+                    <h2 style="color: #fff;">With YOU-th<br>World Tour Merch</h2>
+                    <p style="color: #fff;">Stock limitado.</p>
+                </div>
+            </div>
+
+            <div class="banner-card" style="background: #000; border: 1px solid #4CC9F0;">
+                <div class="banner-content">
+                    <span style="color: #4CC9F0;">Aespa</span>
+                    <h2 style="color: #fff;">Armageddon<br>The 1st Album</h2>
+                    <p style="color: #4CC9F0;">Explora el multiverso.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-dots" id="dots-container">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+    <section id="shop">
+        <div class="shop-controls">
+            <button class="filter-btn active" onclick="filterProducts('All')">Todos</button>
+            <button class="filter-btn" onclick="filterProducts('Álbumes')">Álbumes</button>
+            <button class="filter-btn" onclick="filterProducts('Lightsticks')">Lightsticks</button>
+            <button class="filter-btn" onclick="filterProducts('Ropa')">Ropa</button>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section id="cart">
+        <h2>Tu Carrito</h2>
+        <div class="cart-container" id="cart-content"></div>
+        <div id="cart-total" style="text-align: right; margin-top: 2rem; font-weight: 700; font-size: 1.5rem;"></div>
+        <div style="text-align: right; margin-top: 1rem;">
+            <button class="btn-primary" onclick="checkout()">Proceder al pago</button>
+        </div>
+    </section>
+
+    <section id="login">
+        <div class="login-card">
+            <div id="auth-header">
+                <h2 id="auth-title">Iniciar Sesión</h2>
+                <p id="auth-subtitle" style="margin-bottom: 1.5rem; font-size: 0.9rem; color: #666;">
+                    ¡Hola de nuevo! Entra para ver tus pedidos.
+                </p>
+            </div>
+
+            <div class="auth-form-container">
+                <input type="email" id="login-email" placeholder="Email (admin@nusvi.com)"
+                    style="width:100%; padding:12px; margin-bottom:12px; border: 1px solid var(--gray-light); border-radius: 8px;">
+
+                <input type="password" id="login-pass" placeholder="Contraseña"
+                    style="width:100%; padding:12px; margin-bottom:12px; border: 1px solid var(--gray-light); border-radius: 8px;">
+
+                <button class="btn-primary" style="width:100%; margin-top: 10px;" id="auth-main-btn"
+                    onclick="processAuth()">
+                    Iniciar Sesión
+                </button>
+            </div>
+
+            <div style="margin-top: 20px; font-size: 0.85rem; color: var(--dark);">
+                <span id="auth-toggle-text">¿No tienes cuenta?</span>
+                <a href="#" id="auth-toggle-link" onclick="toggleAuthMode()"
+                    style="color: var(--pink); font-weight: 600; text-decoration: none;">
+                    Regístrate aquí
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Variables de estado para el Login
+        let isLoginMode = true;
+
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            const title = document.getElementById('auth-title');
+            const subtitle = document.getElementById('auth-subtitle');
+            const btn = document.getElementById('auth-main-btn');
+            const toggleText = document.getElementById('auth-toggle-text');
+            const toggleLink = document.getElementById('auth-toggle-link');
+
+            if (isLoginMode) {
+                title.innerText = "Iniciar Sesión";
+                subtitle.innerText = "¡Hola de nuevo! Entra para ver tus pedidos.";
+                btn.innerText = "Iniciar Sesión";
+                toggleText.innerText = "¿No tienes cuenta?";
+                toggleLink.innerText = "Regístrate aquí";
+            } else {
+                title.innerText = "Crear Cuenta";
+                subtitle.innerText = "Únete a la comunidad de NusviStore.";
+                btn.innerText = "Registrarse";
+                toggleText.innerText = "¿Ya eres miembro?";
+                toggleLink.innerText = "Inicia sesión";
+            }
+        }
+
+        function processAuth() {
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+
+            if (!email || !pass) {
+                alert("Por favor, completa todos los campos.");
+                return;
+            }
+
+            // Simulación de lógica de negocio
+            if (isLoginMode) {
+                // Lógica de Inicio de Sesión
+                if (email === 'admin@nusvi.com') {
+                    currentUser = { role: 'admin', name: 'Admin Nusvi' };
+                    document.getElementById('admin-link').style.display = 'block';
+                    document.getElementById('login-btn').innerText = 'Salir';
+                    alert("Sesión iniciada como ADMINISTRADOR");
+                    showSection('admin');
+                } else {
+                    currentUser = { role: 'client', name: email.split('@')[0] };
+                    document.getElementById('login-btn').innerText = 'Mi Perfil';
+                    alert(`¡Bienvenido de nuevo, ${currentUser.name}!`);
+                    showSection('home');
+                }
+            } else {
+                // Lógica de Registro
+                alert("Cuenta creada con éxito. ¡Bienvenido a la familia K-Pop! Ahora puedes iniciar sesión.");
+                toggleAuthMode(); // Regresa al login para que el usuario entre
+            }
+        }
+    </script>
+
+    <section id="admin">
+        <h2>Panel de Administración</h2>
+        <div class="admin-form">
+            <input type="text" id="p-name" placeholder="Nombre del producto">
+            <input type="number" id="p-price" placeholder="Precio">
+            <input type="text" id="p-img" placeholder="URL de la imagen">
+            <select id="p-cat" style="padding:10px;">
+                <option value="Álbumes">Álbumes</option>
+                <option value="Lightsticks">Lightsticks</option>
+                <option value="Ropa">Ropa</option>
+            </select>
+            <textarea id="p-desc" placeholder="Descripción breve"></textarea>
+            <button class="btn-primary" onclick="addNewProduct()">Agregar Producto</button>
+        </div>
+        <table class="admin-list">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody id="admin-product-list"></tbody>
+        </table>
+    </section>
+
+    <script>
+        // --- DATA MOCK ---
+        let products = [
+            { id: 1, name: "Proof - BTS Anthology Album", category: "Álbumes", price: 65, img: "https://images.unsplash.com/photo-1619983081563-430f63602796?auto=format&fit=crop&q=80&w=400", desc: "El álbum antológico definitivo de BTS." },
+            { id: 2, name: "BLACKPINK Lightstick V2", category: "Lightsticks", price: 55, img: "https://imgs.search.brave.com/66fsLMnGU9-cuVuyr2HipT6dvZF45WQv1gVpkQPki3Y/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9odHRw/Mi5tbHN0YXRpYy5j/b20vRF9OUV9OUF85/ODQ1NzEtQ0JUNzM4/MjY1NTU5NDFfMDEy/MDI0LU8ud2VicA", desc: "La versión oficial con bluetooth." },
+            { id: 3, name: "Stray Kids - 5-STAR", category: "Álbumes", price: 30, img: "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&q=80&w=400", desc: "Tercer álbum de estudio." },
+            { id: 4, name: "Hoodie Oversize NewJeans", category: "Ropa", price: 45, img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=400", desc: "Algodón premium estilo coreano." }
+        ];
+
+        let cart = [];
+        let currentUser = null;
+
+        // --- CORE FUNCTIONS ---
+        function init() {
+            lucide.createIcons();
+            renderShop();
+            setupSearch();
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if (id === 'cart') renderCart();
+            if (id === 'admin') renderAdminList();
+            window.scrollTo(0, 0);
+        }
+
+        // --- SHOP & SEARCH LOGIC ---
+        function renderShop(filter = 'All') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            const filtered = filter === 'All' ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <img src="${p.img}" alt="${p.name}">
+                        <h3>${p.name}</h3>
+                        <p style="font-size: 0.8rem; color: #666;">${p.category}</p>
+                        <p class="product-price">$${p.price}</p>
+                        <button class="add-to-cart" onclick="addToCart(${p.id})">Agregar al carrito</button>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts(cat) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            renderShop(cat);
+        }
+
+        function setupSearch() {
+            const input = document.getElementById('search-input');
+            const results = document.getElementById('search-results');
+
+            input.addEventListener('keyup', () => {
+                const val = input.value.toLowerCase();
+                if (val.length < 2) { results.style.display = 'none'; return; }
+
+                const matches = products.filter(p =>
+                    p.name.toLowerCase().includes(val) || p.category.toLowerCase().includes(val)
+                );
+
+                results.innerHTML = '';
+                if (matches.length > 0) {
+                    results.style.display = 'block';
+                    matches.forEach(m => {
+                        const div = document.createElement('div');
+                        div.className = 'search-item';
+                        div.innerHTML = `<strong>${m.name}</strong> <span style="font-size:0.7rem;">en ${m.category}</span>`;
+                        div.onclick = () => {
+                            input.value = m.name;
+                            results.style.display = 'none';
+                            showSection('shop');
+                            // Simular scroll al producto o filtrado único
+                        };
+                        results.appendChild(div);
+                    });
+                } else {
+                    results.style.display = 'none';
+                }
+            });
+        }
+
+        // --- CART LOGIC ---
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartUI();
+            alert(`${product.name} agregado al carrito 💖`);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-content');
+            const totalEl = document.getElementById('cart-total');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p>Tu carrito está vacío.</p>';
+                totalEl.innerText = '';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <h4>${item.name}</h4>
+                            <p>$${item.price}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" style="color:red; cursor:pointer; background:none; border:none;">Eliminar</button>
+                    </div>
+                `;
+            });
+            totalEl.innerText = `Total: $${total}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+            renderCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) return alert("El carrito está vacío");
+            alert("¡Gracias por tu compra! Redirigiendo a pasarela de pago simulada...");
+            cart = [];
+            updateCartUI();
+            showSection('home');
+        }
+
+        // --- AUTH & ADMIN LOGIC ---
+        function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            if (email === 'admin@nusvi.com') {
+                currentUser = { role: 'admin' };
+                document.getElementById('admin-link').style.display = 'block';
+                document.getElementById('login-btn').innerText = 'Salir';
+                alert("Bienvenido, Administrador");
+                showSection('admin');
+            } else {
+                currentUser = { role: 'client' };
+                document.getElementById('login-btn').innerText = 'Perfil';
+                alert("Sesión iniciada como cliente");
+                showSection('home');
+            }
+        }
+
+        function addNewProduct() {
+            const name = document.getElementById('p-name').value;
+            const price = parseInt(document.getElementById('p-price').value);
+            const img = document.getElementById('p-img').value || "https://via.placeholder.com/400";
+            const cat = document.getElementById('p-cat').value;
+            const desc = document.getElementById('p-desc').value;
+
+            if (!name || !price) return alert("Completa los datos");
+
+            const newP = { id: Date.now(), name, price, img, category: cat, desc };
+            products.push(newP);
+            renderShop();
+            renderAdminList();
+            alert("Producto añadido con éxito");
+        }
+
+        function renderAdminList() {
+            const tbody = document.getElementById('admin-product-list');
+            tbody.innerHTML = '';
+            products.forEach(p => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${p.name}</td>
+                        <td>$${p.price}</td>
+                        <td><button onclick="deleteProduct(${p.id})" style="color:white; background:red; border:none; padding:5px; border-radius:5px; cursor:pointer;">X</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            renderAdminList();
+            renderShop();
+        }
+        const track = document.getElementById('banner-track');
+        const dots = document.querySelectorAll('.dot');
+        let currentIndex = 0;
+        const totalCards = 6;
+        let autoPlayInterval;
+
+        // Función para mover el carrusel a un índice específico
+        function scrollToCard(index) {
+            const cardWidth = track.querySelector('.banner-card').offsetWidth + 20; // Ancho + Gap
+            track.scrollTo({
+                left: cardWidth * index,
+                behavior: 'smooth'
+            });
+            currentIndex = index;
+            updateDots(index);
+        }
+
+        // Actualizar visual de los puntos
+        function updateDots(index) {
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        // Iniciar rotación
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(() => {
+                currentIndex = (currentIndex + 1) % totalCards; // Vuelve al inicio tras la última
+                scrollToCard(currentIndex);
+            }, 5000); // Cambia cada 5 segundos
+        }
+
+        // Detener rotación (cuando el usuario pone el mouse encima)
+        function stopAutoPlay() {
+            clearInterval(autoPlayInterval);
+        }
+
+        // --- Eventos ---
+
+        // Sincronizar si el usuario mueve el carrusel manualmente
+        track.addEventListener('scroll', () => {
+            const cardWidth = track.querySelector('.banner-card').offsetWidth + 20;
+            const scrollPosition = track.scrollLeft;
+            const index = Math.round(scrollPosition / cardWidth);
+            if (index !== currentIndex) {
+                currentIndex = index;
+                updateDots(index);
+            }
+        });
+
+        // Pausar al pasar el mouse
+        track.addEventListener('mouseenter', stopAutoPlay);
+        track.addEventListener('mouseleave', startAutoPlay);
+
+        // Iniciar al cargar
+        startAutoPlay();
+        // Iniciar
+        init();
+    </script>
+
+</body>
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <h2 class="logo" style="margin-bottom: 1rem; cursor: default;">NusviStore</h2>
+            <p class="footer-desc">
+                La tienda definitiva para coleccionistas de K-Pop. Calidad, autenticidad y amor por tus idols en cada
+                envío.
+            </p>
+            <<div class="social-links">
+                <a href="#" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+
+                <a href="#" aria-label="TikTok">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                    </svg>
+                </a>
+        </div>
+    </div>
+
+    <div class="footer-col">
+        <h3>Explorar</h3>
+        <ul>
+            <li><a href="#" onclick="showSection('shop')">Novedades</a></li>
+            <li><a href="#" onclick="showSection('shop')">Álbumes</a></li>
+            <li><a href="#" onclick="showSection('shop')">Lightsticks</a></li>
+            <li><a href="#" onclick="showSection('shop')">Ropa & Accesorios</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-col">
+        <h3>Ayuda</h3>
+        <ul>
+            <li><a href="#">Seguimiento de pedido</a></li>
+            <li><a href="#">Preguntas frecuentes</a></li>
+            <li><a href="#">Envíos internacionales</a></li>
+            <li><a href="#">Políticas de devolución</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-col">
+        <h3>Únete al Fandom</h3>
+        <p style="font-size: 0.85rem; margin-bottom: 1rem;">Recibe alertas de preventas y descuentos exclusivos.</p>
+        <div class="newsletter-form">
+            <input type="email" placeholder="Tu email favorito" id="news-email">
+            <button class="newsletter-btn" onclick="subscribeNews()" aria-label="Suscribirse">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </div>
+    </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="bottom-content">
+            <p>&copy; 2026 NusviStore.</p>
+            <div class="payment-methods">
+                <i data-lucide="credit-card"></i>
+                <span style="font-size: 0.75rem; opacity: 0.6;">VISA / MASTERCARD / PAYPAL</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</html>
